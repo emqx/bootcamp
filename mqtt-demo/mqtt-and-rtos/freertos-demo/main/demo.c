@@ -1,9 +1,12 @@
+#include <inttypes.h>
+#include <stdio.h>
 #include "demo.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
 #include "esp_event.h"
 #include "esp_log.h"
+#include "esp_random.h"
 #include "esp_tls.h"
 #include "esp_wifi.h"
 #include "nvs_flash.h"
@@ -594,6 +597,15 @@ static esp_mqtt_client_handle_t mqtt5_app_start(void)
         .receive_maximum = 65535
     };
 
+    // broker.emqx.io gives each username its own topic space. Use this username
+    // in every client that should exchange messages with this one.
+    static char username[64] = MQTT_USERNAME;
+    if (username[0] == '\0') {
+        snprintf(username, sizeof(username), "emqx-%08" PRIx32 "%08" PRIx32,
+                 esp_random(), esp_random());
+    }
+    ESP_LOGI(TAG, "Username: %s", username);
+
     esp_mqtt_client_config_t mqtt5_cfg = {
         .broker.address.uri = MQTT_BROKER_URL,
         .broker.verification.certificate = (const char *)server_cacertificate_start,
@@ -602,7 +614,7 @@ static esp_mqtt_client_handle_t mqtt5_app_start(void)
         .session.keepalive = 60,
         .network.disable_auto_reconnect = false,
         .network.reconnect_timeout_ms = MQTT_RECONNECT_INTERVAL,
-        .credentials.username = MQTT_USERNAME,
+        .credentials.username = username,
         .credentials.authentication.password = MQTT_PASSWORD,
         .buffer.size = 256
     };

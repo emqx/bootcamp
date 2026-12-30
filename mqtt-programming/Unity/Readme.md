@@ -56,6 +56,8 @@ Press `Play` to run the application. In the `Game` tab, you will see a default b
 
 ![Press `Play` to run the application](https://assets.emqx.com/images/ed8a1df0d2f4a6623c1be3a0de599554.png?imageMogr2/thumbnail/1520x)
 
+broker.emqx.io gives each username its own topic space. Before you connect, select the `M2MQTT` GameObject and, in the Inspector, set **Mqtt User Name** to `<your-username>`. Use a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages with this one.
+
 After replacing the address, click on "Connect" to establish a connection to the public MQTT broker.
 
 ![Click on "Connect"](https://assets.emqx.com/images/fc291b03470defbc144797ad20b7758d.png?imageMogr2/thumbnail/1520x)
