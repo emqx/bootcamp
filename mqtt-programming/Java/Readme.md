@@ -213,6 +213,10 @@ Run the project in IntelliJ IEDA, we can see the output information as follows. 
 
 ![Run the project in IntelliJ IEDA](https://assets.emqx.com/images/5a284372bd8a0d7a378f21ae02f1c9f8.png?imageMogr2/thumbnail/1520x)
 
+## Public Broker Samples
+
+`PublishSample` and `SubscribeSample` connect to the free public MQTT broker broker.emqx.io, which gives each username its own topic space. Run `SubscribeSample` first. It prints a line such as `Username: emqx-1a2b3c4d5e6f7a8b`. Then run `PublishSample` with that username as its first argument, so that both samples use the same username. To watch the messages in another client, such as MQTTX, use the same username there.
+
 ## Summary
 
 This blog provides a step-by-step guide on connecting to a serverless MQTT deployment via the Paho Java Client. By following these instructions, you have successfully created a Java application capable of publishing and subscribing to Serverless MQTT.

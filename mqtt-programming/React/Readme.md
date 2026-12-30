@@ -44,7 +44,14 @@ import mqtt from 'mqtt/dist/mqtt'
 
 To establish an MQTT connection, you need to set the connection address, port, and client ID. In this example, we use public MQTT broker information as the default connection information. When the application runs, you can enter the information of the Serverless MQTT broker in the input box.
 
+broker.emqx.io gives each username its own topic space, so the example uses a random username and shows it in the Username field. To exchange messages with this page from another client, such as MQTTX, use the same username there.
+
 ```javascript
+// broker.emqx.io gives each username its own topic space. Use this username
+// in every client that should exchange messages with this one.
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+
 const Connection = ({ connect, disconnect, connectBtn }) => {
   const [form] = Form.useForm()
   const initialConnectionOptions = {
@@ -54,7 +61,7 @@ const Connection = ({ connect, disconnect, connectBtn }) => {
     clientId: 'emqx_react_' + Math.random().toString(16).substring(2, 8),
     // ws -> 8083; wss -> 8084
     port: 8083,
-    username: 'emqx_test',
+    username,
     password: 'emqx_test',
   }
 

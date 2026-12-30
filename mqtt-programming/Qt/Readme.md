@@ -92,6 +92,18 @@ The corresponding code is to use the [QMqttClient](https://doc.qt.io/qt-6/qmqttc
     m_client->setPort(static_cast<quint16>(ui->spinBoxPort->value()));
 ```
 
+The example does not set a username. broker.emqx.io gives each username its own topic space, so add a random username after these lines (with `#include <QRandomGenerator>`). To exchange messages with this application from another client, such as MQTTX, use the username that it prints.
+
+```cpp
+    // broker.emqx.io gives each username its own topic space. Use this username
+    // in every client that should exchange messages with this one.
+    const QString username = QStringLiteral("emqx-%1%2")
+                                 .arg(QRandomGenerator::system()->generate(), 8, 16, QLatin1Char('0'))
+                                 .arg(QRandomGenerator::system()->generate(), 8, 16, QLatin1Char('0'));
+    qDebug() << "Username:" << username;
+    m_client->setUsername(username);
+```
+
 ### Subscribe to an MQTT Topic
 
 When we enter the topic "qtmqtt/topic1" and select the desired QoS level, we can click on "Subscribe" to subscribe the topic. A new dialog box will open for each subscription, where you can view the messages on the subscribed topics.

@@ -3,12 +3,17 @@ package io.emqx.mqtt;
 import org.eclipse.paho.client.mqttv3.*;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+import java.security.SecureRandom;
+
 public class SubscribeSample {
     public static void main(String[] args) {
 
         String broker = "tcp://broker.emqx.io:1883";
         String topic = "mqtt/test";
-        String username = "emqx";
+        // broker.emqx.io 为每个用户名提供独立的主题空间。请把这里打印的用户名
+        // 作为参数传给 PublishSample，二者才能互通消息。
+        String username = args.length > 0 ? args[0] : randomUsername();
+        System.out.println("Username: " + username);
         String password = "public";
         String clientid = "subscribe_client";
         int qos = 0;
@@ -46,5 +51,15 @@ public class SubscribeSample {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private static String randomUsername() {
+        byte[] bytes = new byte[8];
+        new SecureRandom().nextBytes(bytes);
+        StringBuilder sb = new StringBuilder("emqx-");
+        for (byte b : bytes) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
     }
 }

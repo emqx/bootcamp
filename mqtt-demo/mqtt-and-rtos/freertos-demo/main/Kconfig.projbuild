@@ -85,9 +85,12 @@ menu "Demo Configuration"
 
     config MQTT_USERNAME
         string "MQTT Username"
-        default "myuser"
+        default ""
         help
-            Username to use when connecting to the MQTT Broker
+            Username to use when connecting to the MQTT Broker.
+            broker.emqx.io gives each username its own topic space. Use the same
+            username in the client that controls the LED. Leave empty to generate
+            a random username at boot. The username is printed in the log.
 
     config MQTT_PASSWORD
         string "MQTT Password"
